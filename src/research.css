@@ -41,7 +41,7 @@ body {
 /* The label and prose share a row only when both actually fit. */
 .callout[data-callout="margin"] {
   --callout-icon: lucide-pencil;
-  --callout-color: var(--paperback-violet-rgb);
+  --callout-color: var(--paperback-violet);
   --callout-title-color: var(--paperback-plum);
   display: flex;
   align-items: baseline;

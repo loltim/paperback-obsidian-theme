@@ -77,7 +77,7 @@ body {
 .markdown-rendered :is(h1,h2,h3,h4,h5,h6) + :is(ul,ol) { margin-block-start: .45em; }
 .markdown-rendered :is(ol,ul) > li::marker { font-variant-numeric: tabular-nums; }
 
-/* Use darker ink only in prose. Keep links, code and callout titles legible. */
+/* Use stronger ink only in prose. Keep links, code and callout titles legible. */
 @media screen {
   .markdown-rendered :is(p,li) > strong,
   .markdown-source-view.mod-cm6 .cm-strong:not(.cm-header,.cm-link,.cm-hmd-internal-link,.cm-inline-code) {
@@ -112,7 +112,7 @@ body {
     text-decoration-color: currentColor;
   }
   .markdown-rendered a.internal-link.is-unresolved {
-    color: var(--paperback-vermilion);
+    color: var(--link-unresolved-color);
     text-decoration: underline dotted;
     opacity: 1;
   }

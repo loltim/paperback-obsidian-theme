@@ -27,22 +27,22 @@ body {
   --callout-padding: 0.82em 1em;
   --callout-title-weight: 700;
   --callout-blend-mode: normal;
-  --callout-default: var(--paperback-teal-rgb);
-  --callout-summary: var(--paperback-indigo-rgb);
+  --callout-default: var(--paperback-teal);
+  --callout-summary: var(--paperback-indigo);
   --callout-abstract: var(--callout-summary);
-  --callout-info: var(--paperback-teal-rgb);
-  --callout-todo: var(--paperback-indigo-rgb);
-  --callout-tip: var(--paperback-teal-rgb);
-  --callout-success: var(--paperback-leaf-rgb);
-  --callout-question: var(--paperback-gold-rgb);
-  --callout-warning: var(--paperback-persimmon-rgb);
-  --callout-fail: var(--paperback-vermilion-rgb);
-  --callout-error: var(--paperback-vermilion-rgb);
+  --callout-info: var(--paperback-teal);
+  --callout-todo: var(--paperback-indigo);
+  --callout-tip: var(--paperback-teal);
+  --callout-success: var(--paperback-leaf);
+  --callout-question: var(--paperback-gold);
+  --callout-warning: var(--paperback-persimmon);
+  --callout-fail: var(--paperback-vermilion);
+  --callout-error: var(--paperback-vermilion);
   --callout-danger: var(--callout-error);
   --callout-failure: var(--callout-fail);
-  --callout-bug: var(--paperback-rose-rgb);
-  --callout-example: var(--paperback-violet-rgb);
-  --callout-quote: var(--color-base-70-rgb);
+  --callout-bug: var(--paperback-rose);
+  --callout-example: var(--paperback-violet);
+  --callout-quote: var(--color-base-70);
 }
 
 /* Give wide display equations their own scroll area. Keep MathJax fonts. */
@@ -87,7 +87,7 @@ body {
   .callout:not([data-callout="margin"])::before {
     width: 3px;
     inset-block: 6px;
-    background: rgba(var(--callout-color, var(--callout-default)), .68);
+    background: color-mix(in srgb, var(--callout-color, var(--callout-default)) 68%, transparent);
   }
   .callout-icon { --icon-size: 1em; --icon-stroke: 1.75px; }
   .markdown-preview-view .markdown-preview-sizer > hr,
@@ -102,7 +102,7 @@ body {
 
 /* Keep custom callouts, margins, focus indicators and printed pages independent. */
 @media screen and (forced-colors: none) {
-  .theme-light .callout:is(
+  :is(.theme-light,.theme-dark) .callout:is(
     [data-callout="note"], [data-callout="info"], [data-callout="tip"],
     [data-callout="hint"], [data-callout="important"], [data-callout="abstract"],
     [data-callout="summary"], [data-callout="tldr"], [data-callout="todo"],
@@ -117,36 +117,10 @@ body {
   ) {
     --callout-border-width: 0px;
     border-width: 0;
-    background-color: color-mix(in srgb, rgb(var(--callout-color, var(--callout-default))) var(--paperback-callout-tint), var(--background-primary));
+    background-color: color-mix(in srgb, var(--callout-color, var(--callout-default)) var(--paperback-callout-tint), var(--background-primary));
   }
-  .theme-light .callout:not([data-callout="margin"]) > .callout-title > .callout-icon,
-  .theme-light .callout:not([data-callout="margin"]) > .callout-title > .callout-icon > svg {
+  :is(.theme-light,.theme-dark) .callout:not([data-callout="margin"]) > .callout-title > .callout-icon,
+  :is(.theme-light,.theme-dark) .callout:not([data-callout="margin"]) > .callout-title > .callout-icon > svg {
     color: inherit;
-  }
-}
-
-/* Use the same surfaces as Canvas. Preserve custom callouts, quotes and margin notes. */
-@media screen and (forced-colors: none) {
-  .theme-dark .callout:is([data-callout="note"],[data-callout="info"],[data-callout="tip"],[data-callout="hint"],[data-callout="important"],[data-callout="source"],[data-callout="method"],[data-callout="result"]) {
-    background-color: var(--paperback-paper-teal);
-  }
-  .theme-dark .callout:is([data-callout="abstract"],[data-callout="summary"],[data-callout="tldr"],[data-callout="todo"]) {
-    background-color: var(--paperback-paper-indigo);
-  }
-  .theme-dark .callout:is([data-callout="success"],[data-callout="check"],[data-callout="done"]) {
-    background-color: var(--paperback-paper-leaf);
-  }
-  .theme-dark .callout:is([data-callout="question"],[data-callout="help"],[data-callout="faq"],[data-callout="limitation"]) {
-    background-color: var(--paperback-paper-gold);
-  }
-  .theme-dark .callout:is([data-callout="warning"],[data-callout="caution"],[data-callout="attention"]) {
-    background-color: var(--paperback-paper-persimmon);
-  }
-  .theme-dark .callout:is([data-callout="failure"],[data-callout="fail"],[data-callout="missing"],[data-callout="danger"],[data-callout="error"]) {
-    background-color: var(--paperback-paper-vermilion);
-  }
-  .theme-dark .callout[data-callout="bug"] { background-color: var(--paperback-paper-rose); }
-  .theme-dark .callout:is([data-callout="example"],[data-callout="hypothesis"]) {
-    background-color: var(--paperback-paper-violet);
   }
 }

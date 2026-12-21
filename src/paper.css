@@ -6,20 +6,35 @@
     --paperback-dots: radial-gradient(circle, color-mix(in srgb, var(--text-normal) 17%, transparent) 0.8px, transparent 1px);
     --paperback-squares: var(--paperback-ruling), linear-gradient(to right, transparent calc(100% - 1px), var(--paperback-rule-colour) 0);
   }
-  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-ruled, .folio-ruled) {
-    --paperback-sheet: var(--paperback-ruling);
-    --paperback-grid-step: calc(1em * var(--line-height-normal));
+  :is(body,.markdown-preview-view,.markdown-source-view).paperback-ruled {
+    --paperback-sheet: none;
+    --paperback-prose-rule: linear-gradient(to bottom, transparent calc(100% - 1px),
+      color-mix(in srgb, var(--text-normal) 6%, transparent) 0);
   }
-  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-dotted, .folio-dotted) {
+  :is(body,.markdown-preview-view,.markdown-source-view).paperback-dotted {
     --paperback-sheet: var(--paperback-dots);
+    --paperback-prose-rule: none;
     --paperback-grid-step: 1.15em;
   }
-  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-grid, .folio-grid) {
+  :is(body,.markdown-preview-view,.markdown-source-view).paperback-grid {
     --paperback-sheet: var(--paperback-squares);
+    --paperback-prose-rule: none;
     --paperback-grid-step: 1.15em;
   }
-  :is(.markdown-preview-view,.markdown-source-view):is(.paperback-plain, .folio-plain) { --paperback-sheet: none; }
-  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-ruled, .paperback-dotted, .paperback-grid, .folio-ruled, .folio-dotted, .folio-grid)
+  :is(.markdown-preview-view,.markdown-source-view).paperback-plain {
+    --paperback-sheet: none;
+    --paperback-prose-rule: none;
+  }
+  /* Restart after headings and block gaps. Leave code, widgets and embeds alone. */
+  :is(body,.markdown-preview-view,.markdown-source-view).paperback-ruled
+    :where(.markdown-preview-sizer > p, .markdown-preview-sizer > .el-p > p,
+      .cm-sizer .cm-line:not(.HyperMD-header,.HyperMD-codeblock,.HyperMD-table-row,.HyperMD-quote)):not(.markdown-embed *) {
+    background-image: var(--paperback-prose-rule);
+    background-size: 100% 1lh;
+    background-origin: content-box;
+    background-clip: content-box;
+  }
+  :is(body,.markdown-preview-view,.markdown-source-view):is(.paperback-dotted, .paperback-grid)
     :is(.markdown-preview-sizer,.cm-sizer):not(.markdown-embed *) {
     background-image: var(--paperback-sheet);
     background-size: var(--paperback-grid-step) var(--paperback-grid-step);

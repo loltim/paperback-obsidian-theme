@@ -14,27 +14,27 @@ body.paperback-narrow { --paperback-measure: 60ch; }
 body.paperback-broad { --paperback-measure: 84ch; }
 
 /* Classes on the note itself take precedence over workspace preferences. */
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-wide, .folio-wide) { --paperback-measure: 96ch; }
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-literature, .folio-literature) {
+body :is(.markdown-preview-view, .markdown-source-view).paperback-wide { --paperback-measure: 96ch; }
+body :is(.markdown-preview-view, .markdown-source-view).paperback-literature {
   --paperback-measure: 80ch;
   --metadata-padding: 0.25em 0 0.55em;
   --footnote-size: 0.9em;
 }
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-manuscript, .folio-essay, .folio-manuscript) {
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-manuscript) {
   --paperback-measure: 64ch;
   --line-height-normal: 1.75;
   --p-spacing: 1.15em;
 }
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-manuscript, .folio-manuscript) {
+body :is(.markdown-preview-view, .markdown-source-view).paperback-manuscript {
   --paperback-measure: 58ch;
   --line-height-normal: 1.85;
 }
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-journal, .folio-journal) {
+body :is(.markdown-preview-view, .markdown-source-view).paperback-journal {
   --paperback-measure: 68ch;
   --line-height-normal: 1.7;
   --h2-size: 1.2em;
 }
-body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-wide, .paperback-literature, .paperback-manuscript, .paperback-journal, .folio-essay, .folio-wide, .folio-literature, .folio-manuscript, .folio-journal) {
+body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .paperback-wide, .paperback-literature, .paperback-manuscript, .paperback-journal) {
   --file-line-width: var(--paperback-measure);
 }
 

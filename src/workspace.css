@@ -115,6 +115,8 @@ body:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked)
   pointer-events: none;
   inset-inline: var(--paperback-inset);
   bottom: 1px;
+  width: auto;
+  opacity: 1;
   height: 2px;
   background-color: var(--paperback-tab-line);
   border-radius: var(--paperback-radius-detail);

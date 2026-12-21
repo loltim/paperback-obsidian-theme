@@ -15,7 +15,7 @@ for name in ('folders', 'annotations'):
     i = modules.index(name)
     parts[i] = flatten(parts[i])
 
-# Callouts consume comma-separated RGB values. Keep palette.css the single source.
+# Obsidian exposes matching RGB channels for semantic colours. Keep palette.css the single source.
 def with_channels(match):
     name, value = match.groups()
     if name not in channel_sources:
@@ -35,8 +35,8 @@ if '--css-only' in sys.argv or not (root / 'Paperback Test Vault').is_dir():
 
 install = root / 'Paperback Test Vault' / '.obsidian' / 'themes' / 'Paperback'
 install.mkdir(parents=True, exist_ok=True)
-archive = root / 'dist' / f'Paperback-{version}.zip'
-archive.parent.mkdir(exist_ok=True)
+archive = root / 'dist' / 'build' / f'Paperback-{version}.zip'
+archive.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(archive, 'w', ZIP_DEFLATED) as package:
     for file in (manifest, css):
         data = file.read_bytes()

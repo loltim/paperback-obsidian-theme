@@ -3,6 +3,10 @@ body {
   --link-color: var(--paperback-vermilion);
   --link-color-hover: var(--paperback-vermilion);
   --link-decoration: underline;
+  --link-unresolved-color: color-mix(in srgb, var(--paperback-vermilion) 45%, var(--text-muted));
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dotted;
+  --link-unresolved-decoration-color: currentColor;
   --link-external-color-hover: var(--paperback-teal);
   --link-external-color: var(--paperback-teal);
   --blockquote-border-color: var(--paperback-rule);

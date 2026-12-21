@@ -23,12 +23,12 @@
     --paperback-gold: #705417;
     --paperback-violet: #68396b;
     --paperback-leaf: #39644c;
-    --paperback-note: 46, 115, 91;
+    --paperback-note: rgb(46, 115, 91);
     --paperback-note-title: #285448;
-    --callout-info: 37, 100, 120;
-    --callout-question: 123, 86, 18;
-    --callout-example: 115, 72, 112;
-    --callout-warning: 162, 65, 32;
+    --callout-info: rgb(37, 100, 120);
+    --callout-question: rgb(123, 86, 18);
+    --callout-example: rgb(115, 72, 112);
+    --callout-warning: rgb(162, 65, 32);
     background: white;
     color: var(--text-normal);
   }

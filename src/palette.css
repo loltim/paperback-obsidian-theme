@@ -14,7 +14,6 @@
   --paperback-indigo: #2c59a6;
   --paperback-violet: #7747ac;
   --paperback-rose: #b03969;
-  --paperback-callout-tint: 8%;
   --paperback-fill: 25%;
   --paperback-mark: 64%;
   --paperback-tint: 43%;
@@ -32,7 +31,7 @@
   --color-base-20: #3d3e40;
   --color-base-30: #525456;
   --color-base-100: #eceae5;
-  --paperback-strong: var(--text-normal);
+  --paperback-strong: #fffdf7;
   --color-base-70: #babcc0;
   --paperback-vermilion: #ff9985;
   --paperback-persimmon: #ffb071;
@@ -46,16 +45,14 @@
   --paperback-mark: 24%;
   --paperback-tint: 21%;
   --paperback-card-tint: 9%;
-  /* Opaque pigment surfaces keep nested callouts predictable on charcoal. */
+  /* Opaque pigment surfaces keep Canvas cards predictable on charcoal. */
   --paperback-surface-link: #ffb3a3;
   --paperback-paper-vermilion: #563e42;
   --paperback-paper-persimmon: #594638;
   --paperback-paper-gold: #524b36;
   --paperback-paper-leaf: #404f40;
-  --paperback-paper-teal: #364e4b;
   --paperback-paper-indigo: #394a60;
   --paperback-paper-violet: #4c435e;
-  --paperback-paper-rose: #594053;
   --paperback-tint-hover: 25%;
   --paperback-cornflower-ink: #d0e0ff;
   --paperback-plum: #e6d7ff;
@@ -65,6 +62,23 @@
 }
 
 :is(.theme-light,.theme-dark) {
+  --color-red: var(--paperback-vermilion);
+  --color-red-rgb: var(--paperback-vermilion-rgb);
+  --color-orange: var(--paperback-persimmon);
+  --color-orange-rgb: var(--paperback-persimmon-rgb);
+  --color-yellow: var(--paperback-gold);
+  --color-yellow-rgb: var(--paperback-gold-rgb);
+  --color-green: var(--paperback-leaf);
+  --color-green-rgb: var(--paperback-leaf-rgb);
+  --color-cyan: var(--paperback-teal);
+  --color-cyan-rgb: var(--paperback-teal-rgb);
+  --color-blue: var(--paperback-indigo);
+  --color-blue-rgb: var(--paperback-indigo-rgb);
+  --color-purple: var(--paperback-violet);
+  --color-purple-rgb: var(--paperback-violet-rgb);
+  --color-pink: var(--paperback-rose);
+  --color-pink-rgb: var(--paperback-rose-rgb);
+  --paperback-callout-tint: 8%;
   /* Pale pigments are decorative. Keep the eight inks for readable labels. */
   --paperback-tab-vermilion: #f09290;
   --paperback-tab-persimmon: #f5b17d;
@@ -99,7 +113,7 @@
   --text-on-accent: var(--color-base-00);
   --paperback-ink: var(--paperback-vermilion);
   --paperback-accent: var(--paperback-vermilion);
-  --paperback-note: var(--paperback-teal-rgb);
+  --paperback-note: var(--paperback-teal);
   --paperback-note-title: var(--paperback-teal);
   --text-accent: var(--paperback-vermilion);
   --text-accent-hover: var(--text-normal);

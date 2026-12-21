@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+
+- Restore callout colours and the cornflower active-tab line in recent Obsidian versions. Dark callouts use a lighter wash while Canvas retains its existing surfaces.
+- Use Paperback inks for all eight Obsidian colours, including syntax highlighting. Brighten bold text on charcoal and mute unresolved links while keeping their dotted underline.
+- Restart ruled guides at each paragraph and editor line so heading spacing no longer shifts the rules.
+- Leave confirmation dialogs to Obsidian when Calendar is open.
+- Retire the nine local Folio aliases. Replace the `folio-` prefix with `paperback-` in any older note’s `cssclasses`.
+
 ## 1.0.2
 
 - Remove the obsolete modes field from the theme manifest. Both palettes remain available.
