@@ -1851,6 +1851,10 @@ body.is-mobile :is(.nav-files-container .tree-item-self, .menu .menu-item:not(.i
 body.is-mobile .mobile-toolbar-option { color: var(--text-normal); }
 body.is-mobile .mobile-toolbar-option.is-active { color: var(--text-accent); }
 body.is-mobile .markdown-rendered :is(img,video) { max-inline-size: 100%; }
+/* The property key or column header already shows the calendar. Keep its tap target. */
+body.is-mobile :is(.metadata-property-value, .bases-td) input:is([type=date], [type=datetime-local])::-webkit-calendar-picker-indicator {
+  opacity: 0;
+}
 body.is-phone {
   --file-margins: 1em clamp(16px, 5vw, 24px);
   --inline-title-size: 1.5em;
