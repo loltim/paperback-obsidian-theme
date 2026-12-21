@@ -104,8 +104,9 @@ body:not(.is-mobile) #calendar-container .nav {
         margin-block-end: calc(var(--paperback-cal-strip) - var(--header-height, 40px));
         background: var(--background-secondary);
       }
-      :scope:not(:hover,:focus-within) {
-        clip-path: inset(0 0 calc(100% - var(--paperback-cal-strip)) 0);
+      /* Keep keyboard access without a hover target over the month controls. */
+      :scope:not(:focus-within) {
+        clip-path: inset(50%);
         opacity: 0;
       }
     }
