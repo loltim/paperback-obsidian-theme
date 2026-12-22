@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Round the ends of settings toggle knobs to match the switch track on macOS, in both the on and off positions.
+
 ## 1.0.3
 
 - Restore callout colours and the cornflower active-tab line in recent Obsidian versions. Dark callouts use a lighter wash while Canvas retains its existing surfaces.
