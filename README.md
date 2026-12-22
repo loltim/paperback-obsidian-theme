@@ -55,7 +55,7 @@ Cornflower ![](images/swatches/8baef1.svg) `#8baef1` tints selections and tags.
 <details>
 <summary>Manual installation</summary>
 
-1. Download `theme.css` and `manifest.json` from the latest release or the root of this repository.
+1. Download [`theme.css`](https://github.com/loltim/paperback-obsidian-theme/releases/latest/download/theme.css) and [`manifest.json`](https://github.com/loltim/paperback-obsidian-theme/releases/latest/download/manifest.json) from the [latest release](https://github.com/loltim/paperback-obsidian-theme/releases/latest).
 2. Put both files in `.obsidian/themes/Paperback/` inside your vault.
 3. Reopen Obsidian and select **Paperback** in **Settings → Appearance → Themes**.
 
