@@ -1,0 +1,55 @@
+name: Verify Paperback
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Rebuild theme and check version
+        run: |
+          python3 scripts/build.py --css-only
+          git diff --exit-code -- theme.css
+          version=$(jq -er '.version' manifest.json)
+          grep -Fqx "## $version" CHANGELOG.md
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$version" = "$GITHUB_REF_NAME"
+          fi
+      - name: Compare published downloads with their tags
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[] | select(.draft == false) | @base64' > "$RUNNER_TEMP/releases"
+          test -s "$RUNNER_TEMP/releases"
+          while read -r entry; do
+            release=$(base64 --decode <<< "$entry")
+            tag=$(jq -er '.tag_name' <<< "$release")
+            echo "Checking $tag"
+            ref="refs/tags/$tag"
+            git show "$ref:manifest.json" | jq -e --arg tag "$tag" '.version == $tag' > /dev/null
+            for file in theme.css manifest.json; do
+              expected=$(git show "$ref:$file" | sha256sum | cut -d' ' -f1)
+              digest=$(jq -er --arg file "$file" '.assets[] | select(.name == $file) | .digest' <<< "$release")
+              if [[ "$digest" != "sha256:$expected" ]]; then
+                echo "::error::$tag $file differs from the tagged file"
+                exit 1
+              fi
+            done
+          done < "$RUNNER_TEMP/releases"
