@@ -46,7 +46,7 @@ body {
 }
 
 /* Give wide display equations their own scroll area. Keep MathJax fonts. */
-:is(.markdown-rendered, .markdown-source-view.mod-cm6) .math-block mjx-container[display="true"] {
+:is(.markdown-rendered, .markdown-source-view.mod-cm6) .math-block [jax][display="true"] {
   overflow-x: auto;
   padding-block: 0.32em;
   margin-block: 0.68em;

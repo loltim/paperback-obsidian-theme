@@ -11,6 +11,10 @@ body {
   --prompt-radius: var(--paperback-radius-panel);
 }
 body:not(.is-mobile) {
+  --button-radius: var(--paperback-radius-panel);
+  /* A length keeps the ends semicircular even on wide macOS switch thumbs. */
+  --toggle-radius: 100px;
+  --toggle-thumb-radius: var(--toggle-radius);
   --titlebar-background: var(--background-secondary);
   --titlebar-background-focused: var(--background-secondary);
   --ribbon-background: var(--background-secondary);

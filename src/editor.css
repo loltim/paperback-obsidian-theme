@@ -57,9 +57,7 @@ body {
   .markdown-rendered a.internal-link:not(.tag,.is-unresolved),
   .markdown-source-view.mod-cm6 .cm-hmd-internal-link:not(.is-unresolved) .cm-underline {
     color: var(--link-color);
-    text-decoration-line: underline;
-    text-decoration-color: currentColor;
-    text-decoration-thickness: 1.5px;
+    text-decoration: underline 1.5px;
     text-underline-offset: .18em;
   }
   .markdown-rendered a.internal-link:not(.tag,.is-unresolved):hover,

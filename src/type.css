@@ -49,10 +49,8 @@ body {
 }
 .markdown-rendered a:is(.internal-link, .external-link),
 .markdown-source-view.mod-cm6 :is(.cm-hmd-internal-link, .cm-link) {
-  text-decoration-skip-ink: auto;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
-  text-decoration-color: currentColor;
 }
 
 :is(.markdown-preview-view, .markdown-source-view) .inline-title {
@@ -85,8 +83,7 @@ body {
   }
   .markdown-rendered :is(s,del), .markdown-source-view.mod-cm6 .cm-strikethrough {
     color: var(--text-muted);
-    text-decoration-color: var(--text-faint);
-    text-decoration-thickness: 1px;
+    text-decoration: line-through var(--text-faint) 1px;
   }
   .markdown-rendered :is(.footnote-ref, sup > a[data-footnote-id]) {
     color: var(--paperback-indigo);
@@ -99,13 +96,13 @@ body {
   .markdown-rendered :is(p,li) > a.external-link:not(.tag,.is-unresolved):not(:has(img)) {
     background-image: none;
     padding-inline-end: 0;
-  }
-  .markdown-rendered :is(p,li) > a.external-link:not(.tag,.is-unresolved):not(:has(img))::after {
-    content: "↗" / "";
-    display: inline-block;
-    margin-inline-start: .15em;
-    font-size: .8em;
-    color: var(--text-muted);
+    &::after {
+      content: "↗" / "";
+      display: inline-block;
+      margin-inline-start: .15em;
+      font-size: .8em;
+      color: var(--text-muted);
+    }
   }
   .markdown-rendered mark a:is(.external-link,.internal-link) {
     color: var(--text-normal);

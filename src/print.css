@@ -33,10 +33,10 @@
     color: var(--text-normal);
   }
   .markdown-rendered :is(h1,h2,h3,h4,h5,h6,.callout-title,thead) {
-    break-after: avoid;
+    page-break-after: avoid;
   }
   .markdown-rendered :is(pre,figure,tr,.callout,blockquote,.math-block) {
-    break-inside: avoid;
+    page-break-inside: avoid;
   }
   .markdown-rendered :is(p,li) { orphans: 3; widows: 3; }
   .markdown-rendered thead { display: table-header-group; }

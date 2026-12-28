@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.5
+
+- Soften desktop button corners and keep switch thumbs rounded on macOS, including small switches.
+- Simplify link and folder styling, target display equations by their MathJax attributes and use page-specific print breaks.
+
 ## 1.0.4
 
 - Round the ends of settings toggle knobs to match the switch track on macOS, in both the on and off positions.

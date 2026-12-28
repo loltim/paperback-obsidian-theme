@@ -39,14 +39,14 @@ body :is(.markdown-preview-view, .markdown-source-view):is(.paperback-essay, .pa
 }
 
 @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
-  body.paperback-focus:not(.is-mobile):has(.markdown-source-view .cm-focused)
-    :is(.workspace-ribbon, .workspace-tab-header:not(.is-active), .view-header):not(:hover, :focus-within) {
-    /* Keep muted tab labels legible while typing. */
-    opacity: 0.9;
-  }
-  body.paperback-focus:not(.is-mobile):has(.markdown-source-view .cm-focused)
-    .workspace-split.mod-sidedock:not(:hover, :focus-within) {
-    --nav-item-color: var(--text-muted);
-    --paperback-strength: 28%;
+  body.paperback-focus:not(.is-mobile):has(.markdown-source-view .cm-focused) {
+    & :is(.workspace-ribbon, .workspace-tab-header:not(.is-active), .view-header):not(:hover, :focus-within) {
+      /* Keep muted tab labels legible while typing. */
+      opacity: 0.9;
+    }
+    & .workspace-split.mod-sidedock:not(:hover, :focus-within) {
+      --nav-item-color: var(--text-muted);
+      --paperback-strength: 28%;
+    }
   }
 }

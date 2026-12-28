@@ -50,7 +50,7 @@ body {
       position: absolute;
       inset: auto;
       inset-block-start: 50%;
-      inset-inline-start: -7px;
+      inset-inline-start: 1px;
       transform: translateY(-50%);
       margin: 0;
       padding: 0;
@@ -60,9 +60,9 @@ body {
       pointer-events: none;
       background-color: color-mix(in srgb, var(--paperback-marker) var(--paperback-strength), var(--background-secondary));
     }
-    /* Alternate trees without a disclosure wrapper keep a row-based strip. */
-    &:not(:has(> .nav-folder-collapse-indicator:not(svg)))::before {
-      inset-inline-start: 1px;
+    /* Only disclosure-anchored strips need the gutter offset. */
+    & > .nav-folder-collapse-indicator:not(svg)::after {
+      inset-inline-start: -7px;
     }
   }
   &:is(.paperback-index *) {
